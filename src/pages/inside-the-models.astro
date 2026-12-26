@@ -1,0 +1,87 @@
+---
+/*
+ * The book is a self-contained page. It has its own design and scripts, so it doesn't use BaseLayout.
+ *   src/book/body.html               the text of all chapters
+ *   public/inside-the-models/        its styles, scripts and data, served as they are
+ */
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
+import body from '../book/body.html?raw';
+import { site } from '../lib/site';
+
+const base = '/inside-the-models/';
+const scripts = [
+  'core', 'folio', 'stage',
+  'figs-1', 'figs-2', 'figs-3', 'figs-4', 'figs-5', 'figs-6', 'figs-7',
+  'films-1', 'films-2', 'films-3', 'films-4', 'films-5', 'films-6',
+  'app',
+];
+
+const title = `Inside the models · ${site.name}`;
+const description =
+  'An interactive book on how AI language models work, from one artificial neuron to the open architectures of 2026. Seventeen chapters of moving pictures you can step through.';
+const canonical = new URL(base, Astro.site ?? site.url).toString();
+const image = new URL('/inside-the-models/share.png', Astro.site ?? site.url).toString();
+---
+
+<!doctype html>
+<html lang="en-GB" data-base={base}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="book" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content="Inside the models" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Inside the models: a sentence drawn as columns of numbers, with red arcs linking its last word to earlier words" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Inside the models" />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    {/* Follow the light or dark choice made on the rest of the site. Must run before paint. */}
+    <script is:inline>
+      (() => {
+        const apply = () => {
+          let pref = null;
+          try { pref = localStorage.getItem('theme'); } catch {}
+          if (pref === 'light' || pref === 'dark') document.documentElement.dataset.theme = pref;
+          else delete document.documentElement.dataset.theme;
+        };
+        apply();
+        addEventListener('pageshow', apply);
+        addEventListener('storage', apply);
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=STIX+Two+Math&display=swap" />
+    <link rel="stylesheet" href={`${base}css/book.css`} />
+    <link rel="stylesheet" href={`${base}css/site.css`} />
+  </head>
+  <body>
+    <Fragment set:html={body} />
+    <footer class="colophon">
+      <p>Part of <a href="/" style="margin:0">coldforge.me</a>, the site of {site.name}.</p>
+      <nav aria-label="Site">
+        {site.nav.filter((n) => !n.reload).map((n) => <a href={n.href}>{n.label}</a>)}
+        <a href={`mailto:${site.email}?subject=Inside%20the%20models`}>Report a mistake</a>
+      </nav>
+    </footer>
+    {scripts.map((name) => <script is:inline src={`${base}js/${name}.js`} />)}
+    <Analytics />
+    <SpeedInsights />
+  </body>
+</html>

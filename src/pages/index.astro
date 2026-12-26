@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import PostCard from '../components/PostCard.astro';
+import BookCard from '../components/BookCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../lib/site';
@@ -30,6 +31,13 @@ const projects = (await getCollection('projects'))
     </section>
 
     <section class="my-16">
+      <header class="mb-6 border-b border-border pb-3">
+        <h2 class="text-xl font-semibold leading-tight text-fg">Interactive book</h2>
+      </header>
+      <BookCard />
+    </section>
+
+    <section class="my-16">
       <header class="mb-6 flex items-baseline justify-between border-b border-border pb-3">
         <h2 class="text-xl font-semibold leading-tight text-fg">Latest writing</h2>
         <a href="/blog" class="font-mono text-sm text-muted transition-colors duration-150 ease-out hover:text-accent">All posts →</a>
@@ -54,9 +62,9 @@ const projects = (await getCollection('projects'))
       <h2 class="mb-3 text-xl font-semibold leading-tight text-fg">Get in touch</h2>
       <p>
         Open to interesting AI/ML problems and collaborations. Reach me on
-        <a class="text-accent transition-colors duration-150 ease-out hover:text-accent" href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn</a>,
-        <a class="text-accent transition-colors duration-150 ease-out hover:text-accent" href={site.socials.github} target="_blank" rel="noopener">GitHub</a>, or
-        <a class="text-accent transition-colors duration-150 ease-out hover:text-accent" href={`mailto:${site.email}`}>{site.email}</a>.
+        <a class="text-accent underline underline-offset-2" href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn</a>,
+        <a class="text-accent underline underline-offset-2" href={site.socials.github} target="_blank" rel="noopener">GitHub</a>, or
+        <a class="text-accent underline underline-offset-2" href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
     </section>
   </div>

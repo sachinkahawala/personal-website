@@ -25,5 +25,7 @@ export const site = {
     { href: '/blog', label: 'Writing' },
     { href: '/projects', label: 'Projects' },
     { href: '/research', label: 'Research' },
-  ],
+    // The book is a page of its own with its own scripts, so it needs a full page load.
+    { href: '/inside-the-models', label: 'Book', reload: true },
+  ] as { href: string; label: string; reload?: boolean }[],
 };
