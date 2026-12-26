@@ -2,7 +2,7 @@
 /*
  * The book is a self-contained page. It has its own design and scripts, so it doesn't use BaseLayout.
  *   src/book/body.html               the text of all chapters
- *   public/inside-the-models/        its styles, scripts and data, served as they are
+ *   public/inside-the-models/        its styles, scripts, data and pictures, served as they are
  */
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
@@ -14,12 +14,12 @@ const scripts = [
   'core', 'folio', 'stage',
   'figs-1', 'figs-2', 'figs-3', 'figs-4', 'figs-5', 'figs-6', 'figs-7',
   'films-1', 'films-2', 'films-3', 'films-4', 'films-5', 'films-6',
-  'app',
+  'sets', 'app',
 ];
 
 const title = `Inside the models · ${site.name}`;
 const description =
-  'An interactive book on how AI language models work, from one artificial neuron to the open architectures of 2026. Seventeen chapters of moving pictures you can step through.';
+  'An illustrated, interactive book on how AI language models work, from one artificial neuron to the open architectures of 2026. Seventeen chapters, each opening with a scene that moves as you scroll.';
 const canonical = new URL(base, Astro.site ?? site.url).toString();
 const image = new URL('/inside-the-models/share.png', Astro.site ?? site.url).toString();
 ---
@@ -44,7 +44,7 @@ const image = new URL('/inside-the-models/share.png', Astro.site ?? site.url).to
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Inside the models: a sentence drawn as columns of numbers, with red arcs linking its last word to earlier words" />
+    <meta property="og:image:alt" content="Inside the models: a yellow ball with a wedge cut out, showing red, green, blue and pink layers around a gold core" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Inside the models" />
     <meta name="twitter:description" content={description} />
@@ -67,7 +67,7 @@ const image = new URL('/inside-the-models/share.png', Astro.site ?? site.url).to
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=STIX+Two+Math&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=STIX+Two+Math&display=swap" />
     <link rel="stylesheet" href={`${base}css/book.css`} />
     <link rel="stylesheet" href={`${base}css/site.css`} />
   </head>

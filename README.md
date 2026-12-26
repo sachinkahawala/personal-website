@@ -21,6 +21,7 @@ The interactive book at `/inside-the-models` has its own design and scripts, sep
 | Page head, share details and footer | `src/pages/inside-the-models.astro` |
 | Text of every chapter | `src/book/body.html` |
 | Styles, scripts and data | `public/inside-the-models/` |
+| Pictures for the opening scenes | `public/inside-the-models/art/` |
 | Card on the home page | `src/components/BookCard.astro` |
 
 Links to the book use `data-astro-reload`, because its scripts need a full page load.

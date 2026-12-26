@@ -1,9 +1,9 @@
-// The stage: a dark canvas for step-by-step films and small 3D scenes. Drawing is a pure function of time, so scrubbing works.
-const K={bg:'#0a1524',floor:'#0e1d31',panel:'#14273f',line:'#2a4565',ink:'#f1f5fa',dim:'#a5b8cc',blue:'#5aa3e2',blue2:'#326fa6',blue3:'#1d4266',red:'#f0656b',red2:'#a53d47',red3:'#4a2230',white:'#ffffff'};
+// The stage: a canvas for step-by-step films and small 3D scenes. Drawing is a pure function of time, so scrubbing works.
+const K={bg:'#f7ecdb',floor:'#efe0c8',panel:'#ecdcc2',line:'#d2bd9b',ink:'#21110d',dim:'#6a564e',blue:'#2046c0',blue2:'#6d87e0',blue3:'#c2ccf1',red:'#cc2c14',red2:'#e88570',red3:'#f4c6ba',white:'#21110d',lo:[222,140,20],hi:[250,206,104],lit:[255,244,214]};
 const lerp=(a,b,k)=>a+(b-a)*k,mix=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k)),ease=k=>k<.5?4*k*k*k:1-(-2*k+2)**3/2,part=(k,a,b)=>ease(clamp((k-a)/(b-a),0,1));
-const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),rgb=(a,o=1)=>`rgba(${a.map(v=>Math.round(clamp(v,0,255))).join()},${o})`,blend=(a,b,k)=>rgb(mix(hex(a),hex(b),k)),fade=(c,o)=>rgb(hex(c),o);
-// -1..1 becomes dark to bright, in blue for stored values and red for values in use
-const RAMP={blue:[[16,34,56],[42,98,150],[160,208,246]],red:[[44,20,32],[176,62,72],[255,186,188]]};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),rgb=(a,o=1)=>`rgba(${a.map(v=>Math.round(clamp(v,0,255))).join()},${o})`,TINT={[K.blue]:K.blue3,[K.blue2]:K.blue3,[K.red]:K.red3,[K.red2]:K.red3},blend=(a,b,k)=>{const t=(a===K.bg||a===K.panel)&&TINT[b];return rgb(t?k<.35?mix(hex(a),hex(t),k/.35):mix(hex(t),hex(b),(k-.35)/.65):mix(hex(a),hex(b),k))},fade=(c,o)=>rgb(hex(c),o);
+// -1..1 becomes pale to deep, in cobalt for stored values and vermilion for values in use
+const RAMP={blue:[[232,228,232],[124,146,222],[22,42,140]],red:[[246,226,208],[232,122,92],[150,22,8]]};
 const heat=(v,hue='blue')=>{const r=RAMP[hue],u=clamp((v+1)/2,0,1);return u<.5?mix(r[0],r[1],u*2):mix(r[1],r[2],u*2-1)};
 const texture=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),d=x.createImageData(w,h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const q=f(i,j),o=(j*w+i)*4;d.data[o]=q[0];d.data[o+1]=q[1];d.data[o+2]=q[2];d.data[o+3]=q[3]??255}x.putImageData(d,0,0);return c};
 class Stage{
@@ -11,7 +11,7 @@ class Stage{
  size(w,h){const d=Math.min(devicePixelRatio||1,2.5);this.W=w;this.H=h;this.d=d;this.cv.width=Math.round(w*d);this.cv.height=Math.round(h*d);this.cv.style.height=h+'px';this.v=w<600}
  clear(bg=K.bg){const c=this.c;c.setTransform(this.d,0,0,this.d,0,0);c.globalAlpha=1;c.fillStyle=bg;c.fillRect(0,0,this.W,this.H)}
  a(o,f){if(o<=.003)return;const c=this.c,p=c.globalAlpha;c.globalAlpha=p*clamp(o,0,1);f();c.globalAlpha=p}
- font(s=15,w=400,m){this.c.font=`${w} ${s}px ${m?'"DM Mono",Menlo,monospace':'Literata,Georgia,serif'}`}
+ font(s=15,w=400,m){this.c.font=`${w} ${s}px ${m?'"DM Mono",Menlo,monospace':'"Instrument Sans",system-ui,sans-serif'}`}
  text(t,x,y,{s=15,w=400,c=K.ink,al='left',m,base='alphabetic',rot,max}={}){const g=this.c;this.font(s,w,m);g.fillStyle=c;g.textAlign=al;g.textBaseline=base;if(rot){g.save();g.translate(x,y);g.rotate(rot);g.fillText(t,0,0,max);g.restore()}else g.fillText(t,x,y,max)}
  wide(t,s=15,w=400,m){this.font(s,w,m);return this.c.measureText(t).width}
  // text wrapped to a width; returns the height used

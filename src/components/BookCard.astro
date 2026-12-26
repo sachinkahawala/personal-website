@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import attention from '../book/attention.png';
+import cover from '../book/cover.png';
 ---
 
 <a
@@ -13,19 +13,19 @@ import attention from '../book/attention.png';
     <h3 class="mb-3 text-2xl font-semibold leading-tight text-fg transition-colors duration-150 ease-out group-hover:text-accent">Inside the models</h3>
     <p class="mb-4 text-md leading-[1.55] text-muted">
       How AI language models work, from one artificial neuron to the open architectures of 2026.
-      Seventeen chapters, told mostly in moving pictures you can step through. Small models run right in the page.
+      Seventeen chapters, each opening with a scene that moves as you scroll. Small models run right in the page.
     </p>
     <span class="inline-flex items-center gap-2 font-mono text-sm text-accent">
       Open the book <Icon name="lucide:arrow-right" class="size-4" aria-hidden="true" />
     </span>
   </div>
-  <div class="flex items-center bg-[#0a1524]">
+  <div class="flex items-center bg-[#e6cda6]">
     <Image
-      src={attention}
-      alt="A sentence drawn as columns of numbers. Red arcs link its last word to the earlier words it draws on."
+      src={cover}
+      alt="A yellow ball with a wedge cut out, showing red, green, blue and pink layers around a gold core."
       widths={[420, 640, 1000]}
       sizes="(min-width: 1152px) 540px, (min-width: 720px) 50vw, 100vw"
-      class="h-auto w-full"
+      class="h-full w-full object-cover"
     />
   </div>
 </a>
