@@ -59,10 +59,10 @@
 :root {
   --bg: #fafaf7;
   --bg-elevated: #ffffff;
-  --bg-code: #f2f2ee;
+  --bg-code: #f5f5f1;
   --fg: #0b0d0e;
   --fg-muted: #52525b;
-  --fg-subtle: #a1a1aa;
+  --fg-subtle: #696972;
   --border: #e4e4e1;
   --border-strong: #c7c7c2;
   --accent: #15803d;
@@ -80,7 +80,7 @@
   --bg-code: #111416;
   --fg: #e6e6e1;
   --fg-muted: #9ca3af;
-  --fg-subtle: #6b7280;
+  --fg-subtle: #8b92a0;
   --border: #27272a;
   --border-strong: #3f3f46;
   --accent: #4ade80;

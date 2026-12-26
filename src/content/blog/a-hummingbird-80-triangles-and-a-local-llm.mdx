@@ -10,9 +10,9 @@ import triptych from './_images/triangle-art-triptych.png';
 import fitness from './_images/triangle-art-fitness.png';
 import progression from './_images/triangle-art-progression.png';
 import filmstrip from './_images/triangle-art-filmstrip.png';
-import evolutionGif from './_images/triangle-art-evolution.gif';
+import evolution from './_images/triangle-art-evolution.webp';
 import budget1000 from './_images/triangle-art-budget-1000.png';
-import hero1000Gif from './_images/triangle-art-hero-1000.gif';
+import hero1000 from './_images/triangle-art-hero-1000.webp';
 
 When Andrej Karpathy published
 [autoresearch](https://github.com/karpathy/autoresearch), the idea stuck with
@@ -135,7 +135,7 @@ The metric is RMSE, but the metric a lay audience perceives is
 recognisability. They agree.
 
 <figure>
-  <img src={evolutionGif.src} class="mx-auto" alt="Animated GIF of the best hummingbird canvas at each accepted generation, sharpening from noise into a recognisable bird" />
+  <img src={evolution.src} width={evolution.width} height={evolution.height} loading="lazy" class="mx-auto" alt="Animation of the best hummingbird canvas at each accepted generation, sharpening from noise into a recognisable bird" />
   <figcaption>
     The best canvas at each accepted generation. Each frame is a better
     algorithm, not more compute.
@@ -177,7 +177,7 @@ this:
 </figure>
 
 <figure>
-  <img src={hero1000Gif.src} class="mx-auto" alt="Animated per-triangle build-up of the 1000-triangle hummingbird, from blank canvas through tonal blocks to a feathered bird" />
+  <img src={hero1000.src} width={hero1000.width} height={hero1000.height} loading="lazy" class="mx-auto" alt="Animated per-triangle build-up of the 1000-triangle hummingbird, from blank canvas through tonal blocks to a feathered bird" />
   <figcaption>
     The same run, triangle by triangle: big tonal blocks, then the silhouette,
     then feathers.

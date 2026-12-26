@@ -4,23 +4,26 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   post: CollectionEntry<'blog'>;
+  /** Heading level, so cards fit the outline of the page they are on. */
+  heading?: 'h2' | 'h3';
 }
-const { post } = Astro.props;
+const { post, heading: Heading = 'h3' } = Astro.props;
 const { title, description, pubDate, tags } = post.data;
 const dateStr = pubDate.toISOString().slice(0, 10);
 ---
 
-<article class="border-b border-border py-6 last:border-b-0">
-  <a href={`/blog/${post.id}`} class="group block text-fg" aria-label={title}>
-    <header class="mb-2 flex items-center gap-3 font-mono text-xs text-subtle">
-      <time datetime={dateStr}>{dateStr}</time>
-      {tags.length > 0 && (
-        <span class="inline-flex flex-wrap gap-2">
-          {tags.slice(0, 3).map((t) => <TagPill tag={t} size="sm" />)}
-        </span>
-      )}
-    </header>
-    <h3 class="mb-2 text-xl font-semibold leading-tight text-fg transition-colors duration-150 ease-out group-hover:text-accent">{title}</h3>
-    <p class="max-w-[60ch] text-md leading-[1.55] text-muted">{description}</p>
-  </a>
+<article class="group relative border-b border-border py-6 text-fg last:border-b-0">
+  <header class="mb-2 flex items-start gap-3 font-mono text-xs text-subtle">
+    <time class="shrink-0 whitespace-nowrap" datetime={dateStr}>{dateStr}</time>
+    {tags.length > 0 && (
+      <span class="inline-flex flex-wrap gap-2">
+        {tags.slice(0, 3).map((t) => <TagPill tag={t} size="sm" />)}
+      </span>
+    )}
+  </header>
+  <Heading class="mb-2 text-xl font-semibold leading-tight text-fg transition-colors duration-150 ease-out group-hover:text-accent">
+    {/* The link covers the whole card, so the title alone names it. */}
+    <a href={`/blog/${post.id}`} class="after:absolute after:inset-0">{title}</a>
+  </Heading>
+  <p class="max-w-[60ch] text-md leading-[1.55] text-muted">{description}</p>
 </article>

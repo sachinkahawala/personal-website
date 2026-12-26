@@ -5,8 +5,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title="404" description="Page not found." noIndex={true}>
   <div class="mx-auto max-w-page px-4 py-8 md:px-8 md:py-12">
     <div class="mx-auto my-16 max-w-[640px] rounded-md border border-border bg-elevated p-8 font-mono text-sm leading-[1.7] text-fg [&_p]:m-0">
-      <p><span class="font-semibold text-accent">$</span> cat {Astro.url.pathname}</p>
-      <p class="pl-3 text-red-500">cat: {Astro.url.pathname}: No such file or directory</p>
+      <h1 class="sr-only">Page not found</h1>
+      <p class="break-all"><span class="font-semibold text-accent">$</span> cat <span data-path>that-page</span></p>
+      <p class="break-all pl-3 text-red-700 dark:text-red-400">cat: <span data-path>that-page</span>: No such file or directory</p>
       <p>&nbsp;</p>
       <p><span class="font-semibold text-accent">$</span> ls ~/</p>
       <p class="flex flex-wrap gap-4 pl-3">
@@ -15,8 +16,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <a class="border-b border-dashed border-border-strong text-fg transition-colors duration-150 ease-out hover:border-accent hover:text-accent" href="/blog">writing</a>
         <a class="border-b border-dashed border-border-strong text-fg transition-colors duration-150 ease-out hover:border-accent hover:text-accent" href="/projects">projects</a>
         <a class="border-b border-dashed border-border-strong text-fg transition-colors duration-150 ease-out hover:border-accent hover:text-accent" href="/research">research</a>
+        <a class="border-b border-dashed border-border-strong text-fg transition-colors duration-150 ease-out hover:border-accent hover:text-accent" href="/inside-the-models" data-astro-reload>book</a>
       </p>
       <p><span class="font-semibold text-accent">$</span> <span class="animate-caret-blink text-accent motion-reduce:animate-none">▍</span></p>
     </div>
   </div>
+  <script>
+    const showPath = () =>
+      document.querySelectorAll('[data-path]').forEach((el) => (el.textContent = location.pathname));
+    document.addEventListener('astro:page-load', showPath);
+  </script>
 </BaseLayout>

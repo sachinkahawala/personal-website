@@ -76,7 +76,7 @@ const plainItemClass = 'border-b border-border py-3 text-fg last:border-b-0';
       <div class="grid grid-cols-1 gap-6 min-[720px]:grid-cols-2">
         {skills.map((g) => (
           <div>
-            <h4 class="mb-3 font-mono text-xs uppercase tracking-[0.06em] text-subtle">{g.group}</h4>
+            <h3 class="mb-3 font-mono text-xs uppercase tracking-[0.06em] text-subtle">{g.group}</h3>
             <ul class="flex list-none flex-wrap gap-1.5 p-0">
               {g.items.map((it) => <li class={chipClass}>{it}</li>)}
             </ul>

@@ -320,7 +320,7 @@ They differ in the runtime boundary:
   <figcaption>The same workflow.yaml runs under both variants. The flag selects which runtime executes it.</figcaption>
 </figure>
 
-| | `--variant poc` | `--variant prod` (default) |
+| Aspect | `--variant poc` | `--variant prod` (default) |
 | --- | --- | --- |
 | Process model | one process owns everything | scheduler + stateless workers |
 | State | in memory | durable store; intent before every effect, outcome after |

@@ -10,7 +10,7 @@ const isActive = (href: string) =>
 
 <header class="sticky top-0 z-50 border-b border-border bg-bg/80 backdrop-blur-[10px] backdrop-saturate-[180%]">
   <div class="mx-auto flex max-w-page items-center gap-4 px-4 py-3 min-[720px]:px-8 min-[720px]:py-4">
-    <a href="/" class="inline-flex items-baseline gap-2 font-mono text-sm text-fg transition-colors duration-150 ease-out hover:text-accent" aria-label="Home">
+    <a href="/" class="inline-flex items-baseline gap-2 font-mono text-sm text-fg transition-colors duration-150 ease-out hover:text-accent" aria-label={`$ ${site.shortName}@melbourne, home`}>
       <span class="text-accent">$</span>
       <span class="text-fg">{site.shortName}@melbourne</span>
     </a>
@@ -19,6 +19,8 @@ const isActive = (href: string) =>
       {site.nav.map((item) => (
         <a
           href={item.href}
+          {...(item.reload ? { 'data-astro-reload': true } : {})}
+          aria-current={isActive(item.href) ? 'page' : undefined}
           class:list={[
             'rounded-sm px-2 py-1 font-mono text-sm transition-colors duration-150 ease-out hover:text-fg',
             isActive(item.href) ? 'text-accent' : 'text-muted',
@@ -38,6 +40,47 @@ const isActive = (href: string) =>
       </a>
     </nav>
 
-    <ThemeToggle />
+    <div class="ml-auto flex items-center gap-2 min-[720px]:ml-0">
+      {/* Below 720px the links above are hidden, so they live in this menu. */}
+      <details id="phone-menu" class="group relative min-[720px]:hidden">
+        <summary class="flex h-11 cursor-pointer list-none items-center gap-2 rounded-sm border border-border px-3 font-mono text-sm text-fg hover:border-border-strong [&::-webkit-details-marker]:hidden">
+          <Icon name="lucide:menu" class="size-4 group-open:hidden" aria-hidden="true" />
+          <Icon name="lucide:x" class="hidden size-4 group-open:block" aria-hidden="true" />
+          Menu
+        </summary>
+        <nav class="absolute right-0 top-[calc(100%+0.5rem)] flex w-56 flex-col rounded-md border border-border bg-elevated p-2 shadow-md" aria-label="Primary">
+          {site.nav.map((item) => (
+            <a
+              href={item.href}
+              {...(item.reload ? { 'data-astro-reload': true } : {})}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class:list={['rounded-sm px-3 py-3 font-mono text-sm hover:bg-code', isActive(item.href) ? 'text-accent' : 'text-fg']}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a href="/cv.pdf" class="inline-flex items-center gap-1 rounded-sm px-3 py-3 font-mono text-sm text-fg hover:bg-code" target="_blank" rel="noopener" download>
+            CV <Icon name="lucide:arrow-down" class="size-3.5" aria-hidden="true" />
+          </a>
+        </nav>
+      </details>
+      <ThemeToggle />
+    </div>
   </div>
 </header>
+
+<script>
+  // Close the phone menu with Escape or a tap outside it.
+  const menu = () => document.querySelector<HTMLDetailsElement>('#phone-menu[open]');
+  document.addEventListener('click', (e) => {
+    const m = menu();
+    if (m && !m.contains(e.target as Node)) m.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    const m = menu();
+    if (e.key === 'Escape' && m) {
+      m.open = false;
+      m.querySelector('summary')?.focus();
+    }
+  });
+</script>

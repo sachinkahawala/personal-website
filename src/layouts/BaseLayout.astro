@@ -12,6 +12,9 @@ interface Props {
   description?: string;
   ogImage?: string;
   noIndex?: boolean;
+  /** Set on posts, so shared links are described as articles. */
+  published?: Date;
+  updated?: Date;
 }
 
 const {
@@ -19,6 +22,8 @@ const {
   description = site.description,
   ogImage = '/og-default.png',
   noIndex = false,
+  published,
+  updated,
 } = Astro.props;
 
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
@@ -40,7 +45,10 @@ const ogUrl = new URL(ogImage, Astro.site ?? site.url).toString();
     <link rel="canonical" href={canonical} />
     {noIndex && <meta name="robots" content="noindex" />}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

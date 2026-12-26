@@ -26,7 +26,7 @@ const { tag, posts } = Astro.props;
     <h1 class="mb-2 font-mono text-2xl font-semibold leading-tight text-fg">#{tag}</h1>
     <p class="mb-8 text-md text-muted">{posts.length} {posts.length === 1 ? 'post' : 'posts'} tagged with this.</p>
     <div>
-      {posts.map((p) => <PostCard post={p} />)}
+      {posts.map((p) => <PostCard post={p} heading="h2" />)}
     </div>
   </div>
 </BaseLayout>

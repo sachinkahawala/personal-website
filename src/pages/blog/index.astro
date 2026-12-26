@@ -40,6 +40,7 @@ const allTags = Array.from(new Set(posts.flatMap((p) => p.data.tags))).sort();
       )}
     </div>
 
+    <p id="no-results" class="text-muted" role="status" hidden></p>
     <div id="results">
       {years.map((y) => (
         <section class="mt-12 first:mt-0">
@@ -54,58 +55,60 @@ const allTags = Array.from(new Set(posts.flatMap((p) => p.data.tags))).sort();
   </div>
 
   <script>
-    // Client-side filter. In dev, falls back to a simple in-page text filter.
-    // In production, Pagefind index is built into /pagefind/ and provides full-text search.
-    const input = document.getElementById('search') as HTMLInputElement | null;
-    const results = document.getElementById('results');
-    if (input && results) {
-      let pagefind: any = null;
-      const tryLoadPagefind = async () => {
+    // Client-side filter. In production it uses the Pagefind index in /pagefind/ for full-text
+    // search. In dev that index doesn't exist, so it falls back to matching the visible text.
+    let pagefind: Promise<any> | undefined;
+    const loadPagefind = () =>
+      (pagefind ??= (async () => {
         try {
-          // Built by pagefind CLI after astro build; doesn't exist in dev.
-          // The /* @vite-ignore */ + assembled URL keeps Vite from trying to resolve it.
+          // Assembled URL + @vite-ignore keep Vite from trying to resolve it.
           const url = '/pagefind/pagefind' + '.js';
-          // @ts-ignore
-          pagefind = await import(/* @vite-ignore */ url);
-          await pagefind.options({ baseUrl: '/' });
+          const mod = await import(/* @vite-ignore */ url);
+          await mod.options({ baseUrl: '/' });
+          return mod;
         } catch {
-          pagefind = null; // dev / no index
+          return null;
         }
-      };
-      tryLoadPagefind();
+      })());
+
+    const clean = (href: string) => href.replace(/\/$/, '');
+
+    const setup = () => {
+      const input = document.querySelector<HTMLInputElement>('#search');
+      const results = document.getElementById('results');
+      const empty = document.getElementById('no-results');
+      if (!input || !results || !empty) return;
 
       const articles = Array.from(results.querySelectorAll<HTMLElement>('article'));
-      const byHref = new Map<string, HTMLElement>();
-      for (const a of articles) {
-        const link = a.querySelector('a')?.getAttribute('href');
-        if (link) byHref.set(link.replace(/\/$/, ''), a);
-      }
+      const sections = Array.from(results.querySelectorAll<HTMLElement>('section'));
+      const hrefOf = (a: HTMLElement) => clean(a.querySelector('a')?.getAttribute('href') ?? '');
+      let latest = 0;
 
       const filter = async (q: string) => {
-        if (!q) {
-          articles.forEach((a) => (a.style.display = ''));
-          return;
+        const mine = ++latest;
+        const lo = q.toLowerCase();
+        const matches = new Set(
+          articles.filter((a) => (a.textContent ?? '').toLowerCase().includes(lo)).map(hrefOf)
+        );
+        const engine = q ? await loadPagefind() : null;
+        if (engine) {
+          const search = await engine.search(q);
+          const found = await Promise.all(search.results.map((r: any) => r.data()));
+          found.forEach((d: any) => matches.add(clean(d.url)));
         }
-        if (pagefind) {
-          const search = await pagefind.search(q);
-          const matches = new Set(
-            (await Promise.all(search.results.map((r: any) => r.data()))).map((d: any) =>
-              d.url.replace(/\/$/, '')
-            )
-          );
-          articles.forEach((a) => {
-            const href = a.querySelector('a')?.getAttribute('href')?.replace(/\/$/, '') ?? '';
-            a.style.display = matches.has(href) ? '' : 'none';
-          });
-        } else {
-          const lo = q.toLowerCase();
-          articles.forEach((a) => {
-            a.style.display = (a.textContent ?? '').toLowerCase().includes(lo) ? '' : 'none';
-          });
-        }
+        if (mine !== latest) return; // a newer search has started since
+        articles.forEach((a) => (a.hidden = !matches.has(hrefOf(a))));
+        sections.forEach((sec) => (sec.hidden = !sec.querySelector('article:not([hidden])')));
+        empty.hidden = !q || matches.size > 0;
+        empty.textContent = empty.hidden ? '' : `No posts match “${q}”.`;
       };
 
+      input.addEventListener('focus', loadPagefind, { once: true });
       input.addEventListener('input', () => filter(input.value.trim()));
-    }
+      if (input.value.trim()) filter(input.value.trim());
+    };
+
+    // Runs on every visit to this page, including moves between pages without a full reload.
+    document.addEventListener('astro:page-load', setup);
   </script>
 </BaseLayout>
