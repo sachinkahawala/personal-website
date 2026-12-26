@@ -5,7 +5,7 @@ export const site = {
   tagline: 'Building AI systems that ship.',
   description:
     'Senior Data Scientist & AI Architect. PhD in AI. Writing about LLMs, multi-agent systems, and the engineering behind production AI.',
-  url: 'https://coldforge.me',
+  url: 'https://www.coldforge.me',
   email: 'S.Kahawala@latrobe.edu.au',
   location: 'Melbourne, AU',
   socials: {

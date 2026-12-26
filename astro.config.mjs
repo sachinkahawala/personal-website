@@ -8,7 +8,7 @@ import { remarkReadingTime } from './src/lib/remark-reading-time.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://coldforge.me',
+  site: 'https://www.coldforge.me',
   redirects: {
     '/papers': '/research',
   },
